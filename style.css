@@ -14,3 +14,74 @@ html{scroll-padding-top:105px;scroll-padding-bottom:110px}body{font-family:-appl
 .adv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:10px 0 20px}.adv-topic{text-align:left;display:grid;gap:5px;min-width:0;white-space:normal;overflow-wrap:anywhere}.adv-topic small{font-size:11px;color:var(--muted)}.adv-topic b{font-size:14px}.card .note{white-space:pre-wrap;overflow-wrap:anywhere}.card details{overflow-wrap:anywhere}.card textarea{max-width:100%} #advExamFinish label input{width:100%}
 
 .adv-topic{border-top:3px solid #87938d}.adv-topic[data-status="定着"]{border-top-color:#287e63}.adv-topic[data-status="要復習"]{border-top-color:#bc5951}.adv-topic[data-status="習得中"]{border-top-color:#be9747}
+
+/* Financial reporting companion — Green editorial workspace, 2026-12-07 */
+:root{--bg:#f4f6f2;--panel:#fff;--ink:#182b25;--muted:#53675e;--line:#d6e0d8;--accent:#23664f;--accentInk:#fff;--soft:#e4eee7;--warn:#98511f;--answer-bg:#f4f6f2}
+html[data-theme=dark]{--bg:#101a16;--panel:#192720;--ink:#eef5ef;--muted:#b1c4b7;--line:#3c5044;--accent:#9ed5b4;--accentInk:#172a25;--soft:#263c31;--warn:#f5b77f;--answer-bg:#141f1a}
+html{scroll-padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+body{font-family:"Helvetica Neue",-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",Meiryo,sans-serif;font-size:15px;line-height:1.7}
+header{background:var(--panel);border-bottom:1px solid var(--line);padding:calc(16px + env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) 16px max(20px,env(safe-area-inset-left));gap:16px}
+header>div{min-width:0}
+header small{font-family:"Helvetica Neue",Arial,sans-serif;font-size:10px;letter-spacing:.17em;font-weight:600;color:var(--muted)}
+header h1{font-size:clamp(19px,4.4vw,24px);font-weight:700;letter-spacing:.005em;line-height:1.5;margin:0}
+header button{border-radius:0;background:transparent;width:44px;height:44px;padding:0;color:var(--ink);display:grid;place-items:center}
+main{max-width:1000px;padding:24px 20px calc(140px + env(safe-area-inset-bottom))}
+.card{border-radius:0;border:0;border-top:1px solid var(--line);box-shadow:none;padding:24px 26px;margin-bottom:18px;min-width:0}
+main>.card:first-child{border-top:1px solid var(--line)}
+h2{font-size:clamp(20px,3.5vw,27px);line-height:1.4;letter-spacing:-.02em;font-weight:700;margin-bottom:14px}
+h3{font-size:16px;font-weight:650;letter-spacing:.02em}
+.kicker{display:block;font-family:"Helvetica Neue",Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:.13em;color:var(--accent)}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:var(--soft);padding:28px 28px 26px!important;border:0!important}
+.hero::before{content:"";position:absolute;z-index:-1;inset:auto -14% 15% auto;width:64%;height:22%;background:var(--accent);opacity:.12;transform:skewX(-30deg);pointer-events:none}
+.hero::after{content:"";position:absolute;z-index:-1;inset:14% -20% auto auto;width:60%;height:17%;border:1px solid var(--accent);opacity:.22;transform:skewX(-30deg);pointer-events:none}
+.hero .kicker{font-size:10px;letter-spacing:.12em}
+.hero-display{font-family:Georgia,"Times New Roman",serif;font-size:clamp(38px,7vw,70px);font-weight:700;letter-spacing:-.055em;line-height:.99;margin:20px 0 18px;color:var(--ink)}
+.hero h2{font-size:clamp(19px,3vw,26px);letter-spacing:.015em;font-weight:650;margin:0 0 10px}
+.metric{font-family:Georgia,"Times New Roman",serif;font-size:clamp(32px,6vw,52px);font-weight:400;letter-spacing:-.055em;line-height:1.15;color:var(--ink)}
+.metric-unit{font-family:"Helvetica Neue",Arial,sans-serif;font-weight:500}
+.mini-metrics{gap:0;margin-top:16px;padding-top:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.mini-metrics>div{padding:12px 16px;min-width:0}
+.mini-metrics>div:first-child{padding-left:0}
+.mini-metrics>div+div{border-left:1px solid var(--line)}
+.mini-metrics b{font-family:Georgia,"Times New Roman",serif;font-size:clamp(22px,4vw,32px);font-weight:400;color:var(--ink)}
+.bar,.bar span{border-radius:0}
+button,.btn,input,select,textarea{border-radius:2px;min-height:46px}
+button,.btn{font-weight:650;transition:background-color .15s,border-color .15s}
+button:not(:disabled):hover,.btn:hover{border-color:var(--accent)}
+.primary{background:var(--accent);color:var(--accentInk);border-color:var(--accent)}
+.primary:hover{color:var(--accentInk)}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav{gap:4px;padding:6px max(8px,env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+nav button{display:block;max-width:170px;min-height:53px;border-top:2px solid transparent;font-size:11px;padding:6px 2px}
+nav button b{display:block;font-size:20px;font-weight:650;line-height:1.2;margin-bottom:3px}
+nav button.active{border-top-color:var(--accent);background:var(--soft);color:var(--accent);font-weight:700}
+.pill{border-radius:3px;background:var(--answer-bg);color:var(--muted);font-size:11px;letter-spacing:.04em}
+.step-no{border-radius:2px;border:1px solid var(--line);font-weight:650}
+.step,.item{padding-block:16px}
+details summary{min-height:44px;padding:8px 0;color:var(--accent);font-weight:650}
+.card .note{font-size:18px;line-height:1.9;background:var(--answer-bg);border-left:2px solid var(--accent);padding:14px 16px}
+.notice{color:var(--warn)}
+#top{background:var(--panel);color:var(--ink);border:1px solid var(--line);opacity:.88;box-shadow:none}
+#toast{background:var(--ink);color:var(--panel);border-radius:2px}
+.adv-topic{border-radius:2px}
+@media(min-width:760px){
+ main{padding:30px 24px calc(140px + env(safe-area-inset-bottom))}
+ main:has(#dailyProgress){display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
+ main:has(#dailyProgress)>.card{margin:0}
+ #dailyProgress{grid-column:1/-1;padding:40px 44px!important}
+ #dailySteps{grid-column:1;grid-row:2/span 2}
+ #todayProblems{grid-column:2;grid-row:2}
+ main:has(#dailyProgress)>details.card{grid-column:2}
+ .hero-display{margin:22px 0}
+}
+@media(max-width:480px){
+ main{padding:16px 12px calc(140px + env(safe-area-inset-bottom))}
+ .card{padding:19px 16px;margin-bottom:14px}
+ .hero{padding:24px 20px!important}
+ .hero-display{font-size:clamp(36px,10vw,48px);margin:16px 0}
+ .card .note{font-size:17px;padding:14px 13px}
+ .step{gap:8px}
+ .step button{padding-inline:8px}
+}
+@media(prefers-reduced-motion:reduce){button,.btn{transition:none}}
