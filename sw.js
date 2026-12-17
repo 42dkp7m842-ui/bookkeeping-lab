@@ -1,1 +1,65 @@
-const CACHE='bookkeeping-lab-v15-cloud-update';const FILES=['./','./index.html','./style.css?v=6','./app.mjs?v=15','./model.mjs','./material-index.mjs','./advanced.mjs','./advanced-ui.mjs','./cloud.mjs?v=15','./manifest.json','./icon.png','./icon512.png','./icon180.png'];self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(path=>new Request(path,{cache:"reload"}))))));self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('bookkeeping-lab-')&&k!==CACHE).map(k=>caches.delete(k))))));self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||!e.request.url.startsWith(self.registration.scope))return;e.respondWith(fetch(e.request,{cache:"no-cache"}).then(r=>{if(r.ok){const clone=r.clone();caches.open(CACHE).then(c=>c.put(e.request,clone))}return r}).catch(()=>caches.open(CACHE).then(cache=>cache.match(e.request)).then(r=>r||Response.error())))})
+const CACHE = "bookkeeping-lab-v16-pdf";
+const FILES = [
+  "./",
+  "./index.html",
+  "./style.css?v=16",
+  "./app.mjs?v=16",
+  "./model.mjs",
+  "./material-index.mjs",
+  "./advanced.mjs",
+  "./advanced-ui.mjs",
+  "./cloud.mjs?v=16",
+  "./r2-config.mjs",
+  "./r2-policy.mjs",
+  "./pdf-cache.mjs",
+  "./pdf-cloud.mjs",
+  "./pdf-engine.mjs",
+  "./vendor/pdf.min.mjs",
+  "./vendor/pdf.worker.min.mjs",
+  "./vendor/cmaps.json",
+  "./vendor/standard_fonts.json",
+  "./manifest.json",
+  "./icon.png",
+  "./icon512.png",
+  "./icon180.png",
+];
+const assets = new Set(
+  FILES.map((path) => new URL(path, self.registration.scope).href),
+);
+self.addEventListener("install", (e) =>
+  e.waitUntil(
+    (async () => {
+      const cache = await caches.open(CACHE);
+      await cache.addAll(
+        FILES.map((path) => new Request(path, { cache: "reload" })),
+      );
+      await self.skipWaiting();
+    })(),
+  ),
+);
+self.addEventListener("activate", (e) =>
+  e.waitUntil(
+    (async () => {
+      const keys = await caches.keys();
+      await Promise.all(
+        keys
+          .filter((k) => k.startsWith("bookkeeping-lab-") && k !== CACHE)
+          .map((k) => caches.delete(k)),
+      );
+      await self.clients.claim();
+    })(),
+  ),
+);
+// Only static assets. Never cache requests to Firebase or the PDF API in the service worker.
+self.addEventListener("fetch", (e) => {
+  const r = e.request;
+  if (
+    r.method !== "GET" ||
+    !assets.has(r.url) ||
+    r.headers.has("Authorization")
+  )
+    return;
+  e.respondWith(
+    caches.open(CACHE).then(async (c) => (await c.match(r)) || fetch(r)),
+  );
+});
