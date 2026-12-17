@@ -88,7 +88,7 @@ function fixture(t) {
 }
 test("Deployment page shows only a canonical origin and never initializes storage", async t => {
   const {mf} = fixture(t);
-  const base = "https://learning-pdf.example.workers.dev";
+  const base = "https://bookkeeping-lab.example.workers.dev";
   const res = await mf.dispatchFetch(base + "/");
   assert.equal(res.status, 200);
   assert.match(res.headers.get("content-type"), /^text\/plain/);

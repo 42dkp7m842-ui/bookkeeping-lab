@@ -27,7 +27,7 @@ const messages = {
   429: "操作回数制限に達しました",
   507: "保存上限に達しました",
 };
-const configured = /^https:\/\/learning-pdf\.[a-z0-9-]+\.workers\.dev$/.test(
+const configured = /^https:\/\/bookkeeping-lab\.[a-z0-9-]+\.workers\.dev$/.test(
   PDF_ORIGIN,
 );
 export async function request(
@@ -37,7 +37,7 @@ export async function request(
   token = pdfToken,
   origin = PDF_ORIGIN,
 ) {
-  if (!/^https:\/\/learning-pdf\.[a-z0-9-]+\.workers\.dev$/.test(origin))
+  if (!/^https:\/\/bookkeeping-lab\.[a-z0-9-]+\.workers\.dev$/.test(origin))
     throw Error("R2未接続");
   for (const refresh of [false, true]) {
     const headers = { Authorization: "Bearer " + (await token(refresh)) };

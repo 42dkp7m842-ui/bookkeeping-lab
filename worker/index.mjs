@@ -30,7 +30,7 @@ export default {
       // No authentication, storage operations or account information here.
       const url = new URL(req.url);
       if (req.method === "GET" && url.pathname === "/" && !url.search &&
-          /^https:\/\/learning-pdf\.[a-z0-9-]+\.workers\.dev$/.test(url.origin)) {
+          /^https:\/\/bookkeeping-lab\.[a-z0-9-]+\.workers\.dev$/.test(url.origin)) {
         return new Response(`簿記論演習ツール｜PDF接続先
 
 Worker が起動しています。以下の URL をコピーしてください。
