@@ -26,6 +26,27 @@ const failure = (e) =>
 export default {
   async fetch(req, env) {
     try {
+      // A direct visit to the deployment only identifies the endpoint.
+      // No authentication, storage operations or account information here.
+      const url = new URL(req.url);
+      if (req.method === "GET" && url.pathname === "/" && !url.search &&
+          /^https:\/\/learning-pdf\.[a-z0-9-]+\.workers\.dev$/.test(url.origin)) {
+        return new Response(`簿記論演習ツール｜PDF接続先
+
+Worker が起動しています。以下の URL をコピーしてください。
+
+${url.origin}
+
+R2 と本人認証の確認は、アプリの「クラウドストレージ管理」で行います。
+この画面では PDF を表示できません。`, {
+          headers: {
+            "Content-Type": "text/plain; charset=utf-8",
+            "Cache-Control": "no-store",
+            "X-Content-Type-Options": "nosniff",
+            "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'",
+          },
+        });
+      }
       check(req.headers.get("Origin") === origin, 403);
       if (req.method === "OPTIONS") return reply(204);
       check(

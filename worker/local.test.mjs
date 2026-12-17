@@ -86,6 +86,21 @@ function fixture(t) {
     });
   return { mf, call };
 }
+test("Deployment page shows only a canonical origin and never initializes storage", async t => {
+  const {mf} = fixture(t);
+  const base = "https://learning-pdf.example.workers.dev";
+  const res = await mf.dispatchFetch(base + "/");
+  assert.equal(res.status, 200);
+  assert.match(res.headers.get("content-type"), /^text\/plain/);
+  const text = await res.text();
+  assert.ok(text.includes(base));
+  assert.doesNotMatch(text, /tester|learning-private-pdf|Bearer|_ledger-v1/);
+  for (const path of ["/status", "/pdf/" + hash(pdf), "/?unexpected=1"]) {
+    assert.equal((await mf.dispatchFetch(base + path)).status, 403);
+  }
+  assert.equal((await (await mf.getR2Bucket("PDF")).list()).objects.length, 0);
+});
+
 test("Non-empty bucket or lost ledger stops initialization and writes", async t => {
   for (const key of ["_ledger-v1", "pdf/" + hash(pdf)]) {
     const {mf, call} = fixture(t);
