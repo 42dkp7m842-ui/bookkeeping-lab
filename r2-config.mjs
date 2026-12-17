@@ -1,1 +1,1 @@
-export const PDF_ORIGIN = ''; // Set only to the verified bookkeeping-lab Worker origin.
+export const PDF_ORIGIN = 'https://bookkeeping-lab.nbz4nmp6w4.workers.dev';
