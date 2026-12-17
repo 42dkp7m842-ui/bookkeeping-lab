@@ -1,5 +1,5 @@
 name = "learning-pdf"
-main = "index.mjs"
+main = "worker/index.mjs"
 compatibility_date = "2026-04-01"
 workers_dev = true
 preview_urls = false
@@ -20,3 +20,6 @@ new_sqlite_classes = ["Account"]
 name = "AUTH_RATE"
 namespace_id = "824319"
 simple = { limit = 60, period = 60 }
+
+[vars]
+OWNER_UID_SHA256 = "SEHfl7e1Cuyt/1K5lexs6AUAcGmRhvJBw8NnClxFgbE="

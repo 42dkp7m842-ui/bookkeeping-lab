@@ -96,6 +96,8 @@ export class Ledger {
           409,
         );
         this.set("ready", -1);
+        // Reserve both the empty-bucket check and permanent zero-byte marker.
+        this.charge(now, "A");
         this.charge(now, "A");
         return;
       }

@@ -51,7 +51,11 @@ export async function authorized(
       !head.kid ||
       claims.aud !== PROJECT ||
       claims.iss !== "https://securetoken.google.com/" + PROJECT ||
-      claims.sub !== owner ||
+      typeof claims.sub !== "string" ||
+      !claims.sub || claims.sub.length > 128 ||
+      btoa(String.fromCharCode(...new Uint8Array(
+        await crypto.subtle.digest("SHA-256", new TextEncoder().encode(claims.sub)),
+      ))) !== owner ||
       claims.firebase?.tenant ||
       !["iat", "auth_time", "exp"].every(
         (k) => Number.isSafeInteger(claims[k]) && claims[k] > 0,

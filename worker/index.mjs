@@ -37,7 +37,7 @@ export default {
         429,
       );
       check(
-        await authorized(req.headers.get("Authorization"), env.OWNER_UID),
+        await authorized(req.headers.get("Authorization"), env.OWNER_UID_SHA256),
         401,
       );
       const account = env.ACCOUNT.get(
@@ -73,11 +73,18 @@ export class Account {
       if (url.pathname === "/status" && req.method === "GET") {
         const cursor = url.searchParams.get("after") || "";
         check(!cursor || validHash(cursor), 400);
-        if (db.value("ready") === undefined && this.env.INIT_EMPTY === "yes") {
+        if (db.value("ready") === undefined) {
           db.reserve("init");
           await this.ctx.storage.sync();
           const first = await r2.list({ limit: 1 });
           check(!first.objects.length && !first.truncated);
+          // Never reconstruct an empty ledger after losing the original, even
+          // if every PDF has been deleted. The marker is outside /pdf/.
+          const marker = await r2.put("_ledger-v1", new Uint8Array(0), {
+            onlyIf: { etagDoesNotMatch: "*" },
+            storageClass: "Standard",
+          });
+          check(marker?.size === 0);
           db.finish("init");
         }
         return reply(200, JSON.stringify(db.reserve("status", cursor)));

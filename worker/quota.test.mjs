@@ -77,7 +77,7 @@ test("overlapping PUTs reserve before network, including failures, deletes relea
   assert.throws(() => l.reserve("PUT", other, 10, now));
   l.finish("DELETE", id);
   assert.equal(l.status(now).bytes, 8e9 - 10);
-  assert.equal(l.status(now).A, 2);
+  assert.equal(l.status(now).A, 3);
 });
 test("monthly A and B thresholds, rolling stop survives calendar rollover, rate limit", () => {
   const l = setup(4);

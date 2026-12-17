@@ -38,12 +38,19 @@ const auth = token(),
 const pdf = Buffer.from("%PDF-1.7\nlocal fixture\n%%EOF");
 const hash = (data) => createHash("sha256").update(data).digest("hex");
 const path = "/pdf/" + hash(pdf);
-test("Local Worker + SQLite Durable Object + R2, no live credentials", async (t) => {
+import { readFileSync } from "node:fs";
+test("Worker owner matches the Firebase app owner", () => {
+  const read = name => readFileSync(new URL("../" + name, import.meta.url), "utf8");
+  const owner = /const OWNER='([^']+)'/.exec(read("cloud.mjs"))[1];
+  assert.equal(/OWNER_UID_SHA256 = "([^"]+)"/.exec(read("wrangler.toml"))[1],
+    createHash("sha256").update(owner).digest("base64"));
+});
+function fixture(t) {
   const mf = new Miniflare({
     modules: true,
     scriptPath: fileURLToPath(new URL("index.mjs", import.meta.url)),
     compatibilityDate: "2026-04-01",
-    bindings: { INIT_EMPTY: "yes", OWNER_UID: "tester" },
+    bindings: { OWNER_UID_SHA256: createHash("sha256").update("tester").digest("base64") },
     r2Buckets: ["PDF"],
     durableObjects: { ACCOUNT: { className: "Account", useSQLite: true } },
     ratelimits: {
@@ -77,6 +84,21 @@ test("Local Worker + SQLite Durable Object + R2, no live credentials", async (t)
         ...extra,
       },
     });
+  return { mf, call };
+}
+test("Non-empty bucket or lost ledger stops initialization and writes", async t => {
+  for (const key of ["_ledger-v1", "pdf/" + hash(pdf)]) {
+    const {mf, call} = fixture(t);
+    const bucket = await mf.getR2Bucket("PDF");
+    await bucket.put(key, key === "_ledger-v1" ? "" : pdf);
+    assert.equal((await call()).status, 503);
+    assert.equal((await call()).status, 503);
+    assert.equal((await call(path, "PUT", pdf)).status, 503);
+    assert.deepEqual((await bucket.list()).objects.map(obj => obj.key), [key]);
+  }
+});
+test("Local Worker + SQLite Durable Object + R2, no live credentials", async (t) => {
+  const {mf, call} = fixture(t);
   for (const bad of [
     "",
     token({ sub: "stranger" }),
@@ -101,6 +123,7 @@ test("Local Worker + SQLite Durable Object + R2, no live credentials", async (t)
     return res.json();
   };
   assert.equal((await status()).bytes, 0);
+  assert.equal((await (await mf.getR2Bucket("PDF")).head("_ledger-v1")).size, 0);
   assert.equal((await call(path, "PUT", Buffer.from("wrong"))).status, 415);
   assert.equal(
     (await call(path, "PUT", pdf, { "x-pdf-size": "1" })).status,
@@ -110,16 +133,17 @@ test("Local Worker + SQLite Durable Object + R2, no live credentials", async (t)
   assert.equal((await call(path, "PUT", pdf)).status, 204);
   assert.equal(await (await call(path)).text(), pdf.toString());
   const u = await status();
-  assert.deepEqual([u.count, u.bytes, u.A, u.B], [1, pdf.length, 2, 1]);
+  assert.deepEqual([u.count, u.bytes, u.A, u.B], [1, pdf.length, 3, 1]);
   assert.equal((await call(path, "DELETE")).status, 204);
   assert.equal((await call(path)).status, 404);
   assert.equal((await status()).bytes, 0);
+  assert.equal((await (await mf.getR2Bucket("PDF")).head("_ledger-v1")).size, 0);
   const badPath = "/pdf/" + "a".repeat(64);
   assert.equal((await call(badPath, "PUT", pdf)).status, 503);
   const after = await status();
   assert.deepEqual(
     [after.count, after.bytes, after.pending, after.A],
-    [0, pdf.length, 1, 3],
+    [0, pdf.length, 1, 4],
   );
   assert.equal((await call(badPath)).status, 409);
 });

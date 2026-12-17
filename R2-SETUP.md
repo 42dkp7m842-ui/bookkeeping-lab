@@ -15,9 +15,10 @@
 - 既存の他バケット・操作・請求期間の実績を確認する。運用前提はR2利用がない専用アカウント、または全クライアントがこの単一Workerと同じ台帳を通る環境。外部利用があれば開始を保留し、別途集計に組み入れる。既存オブジェクトを空として初期化しない。
 - Manage Account → Billing → Billable Usage → Budget alerts → Create budget alert で、設定可能な小さい金額（例 $1）と本人メールを登録して保存を確認する。アカウント単位の事後通知で、支払限度額ではない。
 - 新規に空の非公開 Standard バケット `learning-private-pdf` を作成する。r2.dev、カスタムドメイン公開、S3配布鍵・署名URLを使わず、Workerのバインディングのみを許可する。他のアプリにもバケットを直接渡さない。
-- リポジトリの `worker` ディレクトリでWrangler 4を利用する。対象アカウント、既存Worker名・レート制限namespaceの衝突がないことを確認する。`wrangler deploy --dry-run` 後に `wrangler deploy` 。設定前のAPIは拒否される。`wrangler secret put OWNER_UID` で既存Firebase本人のUIDを設定する。APIトークン・パスワード・秘密鍵はGitHubやチャットに書かない。
-- 空バケット確認後だけ `wrangler secret put INIT_EMPTY` に `yes` を指定する。所有するWorkerの正規URLを確認し `r2-config.mjs` の `PDF_ORIGIN` に `https://learning-pdf.<自分のサブドメイン>.workers.dev` を末尾スラッシュなしで指定。`sw.js` のCACHEも新しい固有名へ更新しPagesを再公開する。出所不明のURLへの変更禁止。
-- 本人で管理画面を開くと最初の /status で空確認のListを1回計上する。0件、0バイトを確認したら直ちに `wrangler secret delete INIT_EMPTY` 。再起動後も台帳が維持されることを確認する。不明・既存データ検出時に再初期化しない。
+- Workers & Pages → Create application → GitHub から `42dkp7m842-ui/bookkeeping-lab` だけを許可する。Worker名は `learning-pdf`、本番は `main`、ルートはリポジトリ直下、ビルドコマンドは空欄、デプロイは `npx wrangler@4.175.0 deploy`。他ブランチのビルドは無効化する。既存の同名Workerやレート制限namespaceの衝突時は中止する。GitHub Pagesの設定は変更しない。
+- ルートの `wrangler.toml` がバケットとSQLite Durable Object、既存Firebase本人UIDの照合用ハッシュを指定する。署名検証は必須。APIトークン・パスワード・秘密鍵はGitHubやチャットに書かない。
+- 自分のWorkerの本番URLを管理画面で確認し `r2-config.mjs` の `PDF_ORIGIN` に `https://learning-pdf.<自分のサブドメイン>.workers.dev` を末尾スラッシュなしで指定。`sw.js` のCACHEも新しい固有名へ更新しPagesを再公開する。出所不明のURLへの変更禁止。
+- 初回の本人認証済み /status で空確認と初期化用の0バイトの目印 `_ledger-v1` 作成を行う（Class A 2回を事前計上）。目印は削除しない。アプリでPDF 0件・0バイトを確認する。台帳の消失、空でないバケット、初期化失敗時は処理が停止する。手動で台帳や目印を消去しない。
 - R2公開URL無効、別UIDの拒否、再認証、小さな本人作成PDFで保存・別端末取得・共有・削除、公式の使用量と通知設定を確認してから実教材を移行する。停止する場合はWorkerのルートを無効化し台帳とバケットは保持する。
 
 ## 集計と限界
