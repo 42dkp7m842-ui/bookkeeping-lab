@@ -161,3 +161,6 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid cur
 
 /* Product experience · 2027-01-01 */
 .next-problem{margin:18px 0;padding:15px;border:1px solid color-mix(in srgb,currentColor 19%,transparent);border-radius:10px}.next-problem>div:first-child:not(.quick-links){display:grid;gap:5px;line-height:1.5;margin-bottom:10px}.next-problem b{font-size:17px;overflow-wrap:anywhere}.next-problem small{font-size:12px}.next-problem .quick-links{margin:0}.next-problem .primary{width:100%}
+
+/* Task flow refinement */
+.practice-section-title{font-size:1rem;margin:16px 0 8px}.practice-timer{display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:14px 0;border-block:1px solid color-mix(in srgb,currentColor 18%,transparent);margin:16px 0}.practice-timer .metric{font-variant-numeric:tabular-nums;margin-left:auto}.practice-workspace h2{margin-top:14px}
