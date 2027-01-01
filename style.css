@@ -164,3 +164,6 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid cur
 
 /* Task flow refinement */
 .practice-section-title{font-size:1rem;margin:16px 0 8px}.practice-timer{display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:14px 0;border-block:1px solid color-mix(in srgb,currentColor 18%,transparent);margin:16px 0}.practice-timer .metric{font-variant-numeric:tabular-nums;margin-left:auto}.practice-workspace h2{margin-top:14px}
+
+/* 2027.01 · workspace */
+.attempt-week{margin:18px 0 12px;border-top:1px solid color-mix(in srgb,currentColor 20%,transparent);padding-top:14px}.attempt-bars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:10px;gap:4px}.attempt-bars div{display:grid;text-align:center;gap:5px;justify-items:center}.attempt-bars i{width:66%;height:8px;border-radius:5px;background:linear-gradient(90deg,currentColor var(--done),color-mix(in srgb,currentColor 15%,transparent) var(--done))}.attempt-bars small{font-size:12px;color:inherit}.attempt-bars b{font-variant-numeric:tabular-nums}
