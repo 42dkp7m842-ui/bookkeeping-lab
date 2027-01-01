@@ -158,3 +158,6 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid cur
 .step button{min-height:44px;white-space:normal}
 #pdfViewer .readerButtons button{min-height:44px;min-width:44px;line-height:1.25}
 @media(max-width:420px){#dailyProgress .quick-links{display:grid;grid-template-columns:minmax(0,1fr)}.step{align-items:start}.step-copy{flex:1}.step button{max-width:96px}}
+
+/* Product experience · 2027-01-01 */
+.next-problem{margin:18px 0;padding:15px;border:1px solid color-mix(in srgb,currentColor 19%,transparent);border-radius:10px}.next-problem>div:first-child:not(.quick-links){display:grid;gap:5px;line-height:1.5;margin-bottom:10px}.next-problem b{font-size:17px;overflow-wrap:anywhere}.next-problem small{font-size:12px}.next-problem .quick-links{margin:0}.next-problem .primary{width:100%}
