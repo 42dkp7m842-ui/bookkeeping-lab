@@ -1,4 +1,4 @@
-const CACHE = "bookkeeping-lab-v18-pdf";
+const CACHE = "bookkeeping-lab-v19-ui";
 const FILES = [
   "./",
   "./index.html",
