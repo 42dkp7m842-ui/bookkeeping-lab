@@ -101,13 +101,39 @@ function commit(next){
 }
 const icon=p=>`<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${p}"/></svg>`;
 const ring=n=>`<svg class="ring" width="38" height="38" aria-hidden="true" viewBox="0 0 40 40" fill="none">${[0,1,2].map(i=>`<circle cx="20" cy="20" r="16" stroke-width="3.5" stroke="${i<n?'currentColor':'var(--line)'}" stroke-dasharray="28.5 100" transform="rotate(${i*120-81} 20 20)" stroke-linecap="round"/>`).join('')}<path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="${n===3?'M13 20l5 5 9-10':'M14 16h12m-12 4h9m-9 4h6'}"/></svg>`;
-function bar(){
- const n=count(mask()),[name,time,steps]=profile.plans[state.choice],idx=nextStep();
- const prompt=n===3?'今日の手順を完了':n?steps[idx][1]:name;
- view.innerHTML=style+(state.mini?`<div class="ribbon mini"><button data-do="open">今日の手順　${n}/3</button></div>`:
- `<div class="ribbon" role="region" aria-label="今日の手順"><button class="rmain" data-do="open">${ring(n)}<span class="grow"><span class="over">今日の手順　${n}/3${!n?'　約'+time+'分':''}</span><strong>${prompt}</strong></span></button><button class="primary" data-do="open">${n===3?'記録':n?'続き':'手順を見る'}</button></div>`)
-}
 
+const [destination,shortcut,secondary]=["#todayProblems, #dailySteps", "問題・演習"];
+function bar(){
+ const n=count(mask()),idx=nextStep(),[name,time,steps]=profile.plans[state.choice];
+ const prompt=n===3?'完了':n?steps[idx][1]:'今日の手順';
+ view.innerHTML=style+`<style>
+ .rail{display:flex;align-items:center;justify-content:space-between;gap:6px;max-width:1100px;margin:0 auto 8px;font-size:13px;line-height:1.35;letter-spacing:0}
+ .rail button{min-width:0;padding:4px 8px;color:var(--accent);font-variant-numeric:tabular-nums}
+ .rail .check{padding-left:4px}.check span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rail .check b{font-weight:600;font-size:12px;color:var(--muted)}
+ .rail .ring{width:25px;height:25px}.rail .jump{flex:none;gap:4px}.rail .jump[hidden]{display:none}
+ .rail .jump svg{width:16px;height:16px}.check.mini-check{background:var(--tint);padding-inline:10px}
+ </style><div class="rail" role="region" aria-label="今日の手順"><button type="button" class="check ${state.mini?'mini-check':''}" aria-label="手順を見る" aria-describedby="steps-state" data-do="open">${ring(n)}<span id="steps-state">${state.mini?'手順':prompt}</span><b>${n}/3</b></button>
+ <button type="button" class="jump" hidden><span></span>${icon('M12 4v15m-6-6 6 6 6-6')}</button></div>`;
+ updateJump()
+}
+function jumpTarget(){
+ return Array.from(document.querySelectorAll(destination)).find(el=>el.getClientRects().length);
+}
+function updateJump(){
+ const btn=view.querySelector('.jump');if(!btn)return;
+ const target=jumpTarget();
+ btn.hidden=!target;
+ if(target)btn.firstChild.textContent=secondary&&!target.matches('.app-directory')?secondary:shortcut
+}
+view.addEventListener('click',e=>{
+ if(!e.target.closest('.jump'))return;
+ const el=jumpTarget();if(!el)return;
+ if(!el.matches('input,button,a,select,textarea,[tabindex]')){
+  el.tabIndex=-1;el.addEventListener('blur',()=>el.removeAttribute('tabindex'),{once:true})
+ }
+ el.focus({preventScroll:true});
+ el.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+});
 function draw(){
  const [title,mins,steps]=profile.plans[state.choice],n=count(mask()),days=week();
  const totals=days.map(d=>level(state,d));
@@ -235,7 +261,7 @@ function mount(){
   const c=getComputedStyle(el).backgroundColor.match(/[\d.]+/g);
   if(c&&c.length>=3&&(c.length===3||+c[3]>.6)){night=(+c[0]*.25+c[1]*.65+c[2]*.1)<140;break}
  }
- root.toggleAttribute('night',night);panel.toggleAttribute('night',night);if(app==='guide')query('[data-overview]')?.toggleAttribute('night',night)
+ updateJump();root.toggleAttribute('night',night);panel.toggleAttribute('night',night);if(app==='guide')query('[data-overview]')?.toggleAttribute('night',night)
 }
 bar();mount();
 let frame=0;const schedule=()=>{if(!frame)frame=requestAnimationFrame(()=>{frame=0;mount()})};

@@ -1,9 +1,9 @@
-const CACHE = "bookkeeping-lab-v25-exam-steps1";
-const FILES = ["./daily-steps.js?v=1",
+const CACHE = "bookkeeping-lab-v25-exam-visual1";
+const FILES = ["./daily-steps.js?v=2",
   "./",
   "./index.html",
   "./style.css?v=17",
-  "./app.mjs?v=17",
+  "./app.mjs?v=18",
   "./exam.js?v=1",
   "./calculation.js?v=1",
   "./model.mjs",
