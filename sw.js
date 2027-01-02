@@ -1,9 +1,11 @@
-const CACHE = "bookkeeping-lab-v24-studio";
+const CACHE = "bookkeeping-lab-v25-exam";
 const FILES = [
   "./",
   "./index.html",
-  "./style.css?v=16",
-  "./app.mjs?v=16",
+  "./style.css?v=17",
+  "./app.mjs?v=17",
+  "./exam.js?v=1",
+  "./calculation.js?v=1",
   "./model.mjs",
   "./material-index.mjs",
   "./advanced.mjs",

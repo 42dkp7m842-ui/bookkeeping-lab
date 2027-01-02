@@ -70,8 +70,8 @@ details summary{min-height:44px;padding:8px 0;color:var(--accent);font-weight:65
  main:has(#dailyProgress){display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
  main:has(#dailyProgress)>.card{margin:0}
  #dailyProgress{grid-column:1/-1;padding:40px 44px!important}
- #dailySteps{grid-column:1;grid-row:2/span 2}
- #todayProblems{grid-column:2;grid-row:2}
+ #dailySteps{grid-column:1;grid-row:3/span 2}
+ #todayProblems{grid-column:2;grid-row:3}
  main:has(#dailyProgress)>details.card{grid-column:2}
  .hero-display{margin:22px 0}
 }
